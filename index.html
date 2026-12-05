@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f1">
+  <meta name="description" content="Thoughtful tools for a happier kitchen. Shop modern cookware, coffee gear and everyday essentials at Hearth & Handful.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Hearth & Handful — Good things for the kitchen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="design.css">
+  <script src="logic.js" defer></script>
+</head>
+<body>
+  <div class="announcement"><span>Complimentary shipping on orders over $75</span><a href="#shop">Find your new favorite <span aria-hidden="true">↗</span></a></div>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Hearth and Handful home"><span class="brand-mark">h<span>+</span></span><span>hearth<span class="brand-amp">&</span>handful</span></a>
+    <nav class="main-nav" aria-label="Main navigation"><a href="#shop">Shop all</a><a href="#shop" data-nav-category="Cookware">Cookware</a><a href="#shop" data-nav-category="Coffee">Coffee & tea</a><a href="#story">Our story</a></nav>
+    <div class="header-actions"><button class="icon-button search-trigger" aria-label="Search products" title="Search">⌕</button><a class="account-link" href="#newsletter">Our notes</a><button class="cart-button" id="cart-open" aria-label="Open shopping bag">Bag <span id="cart-count">0</span></button><button class="menu-button" id="menu-toggle" aria-expanded="false" aria-label="Open menu">☰</button></div>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy"><p class="eyebrow"><span class="eyebrow-dot"></span> A little more joy, every day</p><h1>Make room<br>for <em>good things.</em></h1><p class="hero-text">Useful, beautiful kitchen things for the meals, rituals and little moments that make a home.</p><div class="hero-actions"><a class="button button-dark" href="#shop">Shop the collection <span aria-hidden="true">↗</span></a><a class="text-link" href="#story">A note from us <span aria-hidden="true">→</span></a></div><div class="hero-trust"><div class="avatar-stack" aria-hidden="true"><i>J</i><i>A</i><i>M</i></div><span>Loved in <strong>12,000+</strong> kitchens</span></div></div>
+      <div class="hero-art"><img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1500&q=85" alt="A sunlit, thoughtfully styled home kitchen"><div class="hero-note"><span class="note-spark">✳</span><span>Made for the<br>everyday extraordinary</span></div><div class="hero-stamp"><span>THE<br>GOOD<br>KITCHEN<br>CLUB</span><span class="stamp-star">✳</span></div></div>
+      <div class="hero-bottom"><span>GOOD DESIGN, BETTER EVERYDAY</span><span class="hero-scroll">SCROLL TO EXPLORE ↓</span><span>EST. 2019 · BROOKLYN, NY</span></div>
+    </section>
+    <section class="shop-section" id="shop">
+      <div class="section-top"><div><p class="eyebrow">The things you'll reach for</p><h2>Good things for<br><em>your kitchen.</em></h2></div><p class="section-intro">Considered essentials, made to work hard and look lovely doing it. Picked with care, used with joy.</p></div>
+      <div class="shop-toolbar"><div class="filter-list" role="group" aria-label="Filter products"><button class="filter-chip active" data-category="All">Everything <span>08</span></button><button class="filter-chip" data-category="Cookware">Cookware</button><button class="filter-chip" data-category="Coffee">Coffee & tea</button><button class="filter-chip" data-category="Table">At the table</button><button class="filter-chip" data-category="Tools">Little helpers</button></div><label class="search-box"><span aria-hidden="true">⌕</span><input id="product-search" type="search" placeholder="Find your thing" aria-label="Search products"></label></div>
+      <div class="product-grid" id="product-grid" aria-live="polite"></div>
+      <div class="empty-state" id="empty-state" hidden><span>✳</span><p>No little things found.</p><button class="text-link" id="clear-search">Clear search →</button></div>
+      <div class="shop-footnote"><span>✳</span> Thoughtfully chosen. Happily used. <a href="#story">Get to know us →</a></div>
+    </section>
+    <section class="manifesto" id="story"><div class="manifesto-image"><img src="https://images.unsplash.com/photo-1556912172-45b7abe8b7e1?auto=format&fit=crop&w=1200&q=80" alt="Friends cooking together around a kitchen counter"><span class="image-caption">The kitchen is where life happens.</span></div><div class="manifesto-copy"><p class="eyebrow">A small thought from us</p><h2>For the <em>messy,</em><br>magic middle.</h2><p>Not just the dinner party. The first coffee, the overripe bananas, the recipe you make by heart. We believe the things you use every day deserve a little more thought.</p><a class="button button-light" href="#newsletter">A bit about us <span aria-hidden="true">↗</span></a><span class="manifesto-doodle" aria-hidden="true">✳</span></div></section>
+    <section class="promise-strip" aria-label="Our promises"><div><span class="promise-icon">✳</span><p><strong>Good stuff, less fuss</strong><br>Thoughtful picks that earn their place.</p></div><div><span class="promise-icon">♡</span><p><strong>Here if you need us</strong><br>A real human, ready to help.</p></div><div><span class="promise-icon">↻</span><p><strong>Easy does it</strong><br>30 days to decide if it's your thing.</p></div></section>
+    <section class="newsletter" id="newsletter"><div><p class="eyebrow">A little goodness, occasionally</p><h2>Notes from the <em>kitchen.</em></h2><p>Recipes, new finds and the occasional very good sandwich. No noise, just nice things.</p></div><form id="newsletter-form"><label class="sr-only" for="email">Your email address</label><input id="email" type="email" placeholder="Your email address" autocomplete="email" required><button type="submit">Count me in <span aria-hidden="true">→</span></button><small>By subscribing, you agree to our <a href="#privacy">privacy note</a>. Unsubscribe whenever.</small></form></section>
+  </main>
+  <footer class="site-footer" id="privacy"><a class="brand footer-brand" href="#top"><span class="brand-mark">h<span>+</span></span><span>hearth<span class="brand-amp">&</span>handful</span></a><span class="footer-copy">Good things for the kitchen, and the life around it.</span><div class="footer-links"><a href="#shop">Shop</a><a href="#story">Our story</a><a href="mailto:hello@hearthandhandful.example">Get in touch</a><a href="#privacy">Privacy</a></div><span class="copyright">© 2025 Hearth & Handful</span></footer>
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div><aside class="cart-drawer" id="cart-drawer" aria-label="Shopping bag" aria-hidden="true"><div class="drawer-head"><div><p class="eyebrow">The good stuff</p><h2>Your bag <span id="drawer-count">(0)</span></h2></div><button class="close-drawer" id="cart-close" aria-label="Close shopping bag">×</button></div><div class="cart-items" id="cart-items"></div><div class="cart-empty" id="cart-empty"><span>✳</span><p>Your bag is taking a little breather.</p><button class="button button-dark" id="keep-shopping">Find something lovely</button></div><div class="drawer-foot" id="drawer-foot"><div class="shipping-progress"><span id="shipping-message">You're $75 away from complimentary shipping.</span><div class="progress-track"><span id="shipping-progress"></span></div></div><div class="subtotal"><span>Subtotal</span><strong id="cart-subtotal">$0.00</strong></div><p class="tax-note">Shipping and taxes calculated at checkout.</p><button class="button button-dark checkout-button" id="checkout-button">Continue to checkout <span>→</span></button><p class="secure-note"><span>♢</span> Payment is not collected on this demo storefront.</p></div></aside>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
