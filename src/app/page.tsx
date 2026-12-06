@@ -17,6 +17,14 @@ export default function Home() {
   const [email, setEmail] = useState("");
   const [notice, setNotice] = useState("");
   useEffect(() => { const id = window.setTimeout(() => { try { setCart(JSON.parse(localStorage.getItem("dizi-cart") || "[]")); } catch { setCart([]); } }, 0); return () => window.clearTimeout(id); }, []);
+  useEffect(() => {
+    const targets = document.querySelectorAll(".hero-copy,.hero-product,.ticker,.shop .section-head,.filters,.product,.how-aside,.steps > div,.story,footer");
+    const reveal = new IntersectionObserver((entries) => entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add("revealed"); reveal.unobserve(entry.target); } }), { threshold: 0.14 });
+    targets.forEach((el) => { el.classList.add("scroll-reveal"); reveal.observe(el); });
+    const onScroll = () => document.documentElement.style.setProperty("--scroll-progress", `${Math.min(window.scrollY / 700, 1)}`);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { reveal.disconnect(); window.removeEventListener("scroll", onScroll); };
+  }, []);
   function add(name: string) { const next = [...cart, name]; setCart(next); localStorage.setItem("dizi-cart", JSON.stringify(next)); setNotice(`${name} added to your bag`); setTimeout(() => setNotice(""), 2200); }
   function remove(name: string) { const next = cart.filter((x, i) => x !== name || cart.indexOf(name) !== i); setCart(next); localStorage.setItem("dizi-cart", JSON.stringify(next)); }
   const visible = useMemo(() => filter === "All styles" ? items : items.filter((p) => p.type === filter), [filter]);
