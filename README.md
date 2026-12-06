@@ -1,6 +1,6 @@
-# TapTag
+# Dizi Keychain
 
-A static storefront for digital NFC keychains. TapTags open a shareable profile with links, social accounts, contact details or a portfolio on compatible phones. Built with HTML, CSS, and vanilla JavaScript; no build step is required.
+A static storefront for Dizi Keychain digital NFC keychains. TapTags open a shareable profile with links, social accounts, contact details or a portfolio on compatible phones. Built with HTML, CSS, and vanilla JavaScript; no build step is required.
 
 ## Deploy on Vercel
 
