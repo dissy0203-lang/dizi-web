@@ -1,12 +1,12 @@
 const products = [
-  {id:'pan',name:'The Everyday Pan',category:'Cookware',price:68,description:'The one you’ll reach for first.',badge:'Bestseller',image:'https://images.unsplash.com/photo-1584990347449-a6b8a85362b6?auto=format&fit=crop&w=800&q=80'},
-  {id:'carafe',name:'Morning Ritual Carafe',category:'Coffee',price:42,description:'A slower, lovelier kind of pour.',badge:'A good morning',image:'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80'},
-  {id:'board',name:'Sunday Cutting Board',category:'Tools',price:54,description:'Solid maple, made to gather.',badge:'Small batch',image:'https://images.unsplash.com/photo-1593618998160-e34014e67546?auto=format&fit=crop&w=800&q=80'},
-  {id:'mugs',name:'Little Moment Mugs',category:'Table',price:36,description:'A pair for the first cup.',badge:'Set of two',image:'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=800&q=80'},
-  {id:'kettle',name:'Sunday Pour Kettle',category:'Coffee',price:78,description:'A steady pour, every time.',badge:'Staff favorite',image:'https://images.unsplash.com/photo-1577937927133-66ef06acdf18?auto=format&fit=crop&w=800&q=80'},
-  {id:'linen',name:'Everyday Linen Apron',category:'Tools',price:48,description:'Soft linen. Deep, useful pockets.',badge:'Made to last',image:'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=800&q=80'},
-  {id:'bowls',name:'Gather Round Bowls',category:'Table',price:39,description:'For snacks, sides and everything.',badge:'Set of four',image:'https://images.unsplash.com/photo-1603199506016-b9a594b593c0?auto=format&fit=crop&w=800&q=80'},
-  {id:'dutch',name:'Sunday Dutch Oven',category:'Cookware',price:96,description:'Slow afternoons, one-pot dinners.',badge:'A forever piece',image:'https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=800&q=80'}
+  {id:'classic',name:'Classic TapTag',category:'NFC Tags',price:19,description:'Your digital profile, always on your keys.',badge:'Bestseller',image:'https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=800&q=80'},
+  {id:'color-pop',name:'Color Pop Tag',category:'NFC Tags',price:22,description:'A bright little hello in your favorite color.',badge:'New color',image:'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80'},
+  {id:'custom',name:'Custom Name Tag',category:'Custom',price:29,description:'Add your name, handle or tiny message.',badge:'Made for you',image:'https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=800&q=80'},
+  {id:'creator',name:'Creator Link Tag',category:'Custom',price:24,description:'Your portfolio and socials, one tap away.',badge:'Creator pick',image:'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=800&q=80'},
+  {id:'duo',name:'Two-Person Bundle',category:'Bundles',price:34,description:'One for you, one for your favorite person.',badge:'Save $4',image:'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80'},
+  {id:'team',name:'Small Team Pack',category:'Bundles',price:79,description:'Five matching tags for your crew.',badge:'Set of five',image:'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=800&q=80'},
+  {id:'sleeve',name:'Soft Touch Sleeve',category:'Accessories',price:8,description:'A little extra color and scratch protection.',badge:'Mix & match',image:'https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?auto=format&fit=crop&w=800&q=80'},
+  {id:'gift',name:'TapTag Gift Set',category:'Bundles',price:32,description:'A ready-to-give tag with a personal note.',badge:'Easy gifting',image:'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=800&q=80'}
 ];
 const grid=document.querySelector('#product-grid'),empty=document.querySelector('#empty-state'),search=document.querySelector('#product-search');
 let activeCategory='All',cart=readCart(),toastTimer;
