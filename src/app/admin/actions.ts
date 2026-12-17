@@ -1,0 +1,10 @@
+"use server";
+import { revalidatePath, revalidateTag } from "next/cache";
+import { z } from "zod";
+import { requireAdmin } from "@/lib/auth";
+
+const colorSchema=z.array(z.object({name:z.string().min(1).max(30),hex:z.string().regex(/^#[0-9a-fA-F]{6}$/),metalness:z.number().min(0).max(1),roughness:z.number().min(0).max(1)})).min(1);
+const productSchema=z.object({name:z.string().trim().min(2).max(100),slug:z.string().trim().min(2).max(120).regex(/^[a-z0-9-]+$/),description:z.string().max(2000),price:z.number().nonnegative(),compare_at_price:z.number().nonnegative().nullable(),category:z.string().min(2).max(60),stock:z.number().int().nonnegative(),material:z.string().min(2).max(80),default_color:z.string().regex(/^#[0-9a-fA-F]{6}$/),colors:colorSchema,image_url:z.string().max(500),is_featured:z.boolean(),is_active:z.boolean()});
+export async function saveProduct(id:string|null,raw:unknown){const parsed=productSchema.safeParse(raw);if(!parsed.success)return {error:"Invalid product fields"};const {supabase}=await requireAdmin();const query=id?supabase.from("products").update(parsed.data).eq("id",id):supabase.from("products").insert(parsed.data);const {error}=await query;if(error)return {error:error.message};revalidateTag("products","max");revalidatePath("/");revalidatePath("/shop");revalidatePath("/admin");return {ok:true}}
+export async function deleteProduct(id:string){const {supabase}=await requireAdmin();const {error}=await supabase.from("products").update({is_active:false}).eq("id",id);if(error)return {error:error.message};revalidateTag("products","max");revalidatePath("/shop");return {ok:true}}
+export async function updateOrderStatus(id:string,status:string){const allowed=["pending","processing","shipped","delivered","cancelled"] as const;if(!allowed.includes(status as typeof allowed[number]))return {error:"Invalid order status"};const {supabase}=await requireAdmin();const {error}=await supabase.from("orders").update({status}).eq("id",id);if(error)return {error:error.message};revalidatePath("/admin/orders");revalidatePath("/account");return {ok:true}}
